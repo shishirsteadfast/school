@@ -17,10 +17,29 @@ class Student extends Model
         'user_id',
         'student_id_code',
         'admission_roll',
+        'form_number',
         'name',
         'name_bn',
         'father_name',
+        'father_name_bn',
+        'father_occupation',
+        'father_nid',
+        'father_phone',
+        'father_alt_phone',
+        'father_village',
+        'father_post_office',
+        'father_upazila',
+        'father_district',
         'mother_name',
+        'mother_name_bn',
+        'mother_occupation',
+        'mother_nid',
+        'mother_phone',
+        'mother_alt_phone',
+        'mother_village',
+        'mother_post_office',
+        'mother_upazila',
+        'mother_district',
         'photo_path',
         'date_of_birth',
         'birth_registration_no',
@@ -28,10 +47,15 @@ class Student extends Model
         'phone',
         'email',
         'address',
+        'previous_school',
+        'previous_result',
+        'tc_number_date',
         'blood_group',
         'admission_date',
         'status',
         'restricted_notes',
+        'student_signature',
+        'guardian_signature',
     ];
 
     /**
@@ -75,5 +99,60 @@ class Student extends Model
     public function statusHistories(): HasMany
     {
         return $this->hasMany(StudentStatusHistory::class);
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(StudentAttendance::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function feeSchemes(): HasMany
+    {
+        return $this->hasMany(StudentFeeScheme::class);
+    }
+
+    public function feeAssignments(): HasMany
+    {
+        return $this->hasMany(StudentFeeAssignment::class);
+    }
+
+    public function examResults(): HasMany
+    {
+        return $this->hasMany(ExamStudentResult::class);
+    }
+
+    public function promotionRecords(): HasMany
+    {
+        return $this->hasMany(PromotionRecord::class);
+    }
+
+    public function homeworkCompletions(): HasMany
+    {
+        return $this->hasMany(HomeworkCompletion::class);
+    }
+
+    public function bookIssues(): HasMany
+    {
+        return $this->hasMany(BookIssue::class, 'borrower_student_id');
+    }
+
+    public function issuedCertificates(): HasMany
+    {
+        return $this->hasMany(IssuedCertificate::class);
+    }
+
+    public function admissionApplication(): HasOne
+    {
+        return $this->hasOne(AdmissionApplication::class, 'approved_student_id');
     }
 }

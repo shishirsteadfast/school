@@ -139,12 +139,17 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::get('/students', [StudentController::class, 'index'])->middleware('permission:students.view')->name('students.index');
         Route::post('/students', [StudentController::class, 'store'])->middleware('permission:students.create')->name('students.store');
         Route::get('/students/{student}', [StudentController::class, 'show'])->name('students.show');
+        Route::get('/students/{student}/full-profile', [StudentController::class, 'fullProfile'])->name('students.full-profile');
+        Route::get('/students/{student}/photo', [StudentController::class, 'photo'])->name('students.photo');
+        Route::get('/students/{student}/pdf', [StudentController::class, 'pdf'])->name('students.pdf');
         Route::put('/students/{student}', [StudentController::class, 'update'])->middleware('permission:students.update')->name('students.update');
+        Route::post('/students/{student}', [StudentController::class, 'update'])->middleware('permission:students.update')->name('students.update-post');
         Route::post('/students/{student}/status', [StudentController::class, 'transitionStatus'])->middleware('permission:students.transfer')->name('students.status');
         Route::post('/students/{student}/enrollments', [StudentController::class, 'enroll'])->middleware('permission:students.update')->name('students.enroll');
         Route::post('/students/{student}/guardians', [StudentController::class, 'linkGuardian'])->middleware('permission:guardians.manage')->name('students.guardians.link');
         Route::patch('/students/{student}/guardians/{guardian}/verify', [StudentController::class, 'verifyGuardian'])->middleware('permission:guardians.manage')->name('students.guardians.verify');
         Route::post('/students/{student}/documents', [StudentController::class, 'uploadDocument'])->middleware('permission:students.update')->name('students.documents.upload');
+        Route::get('/students/{student}/documents/{document}/download', [StudentController::class, 'downloadDocument'])->name('students.documents.download');
 
         // Guardians
         Route::get('/guardians', [GuardianController::class, 'index'])->middleware('permission:guardians.view')->name('guardians.index');

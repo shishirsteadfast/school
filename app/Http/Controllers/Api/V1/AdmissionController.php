@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Domains\Admission\Services\AdmissionFormPdfService;
 use App\Domains\Admission\Services\AdmissionService;
 use App\Domains\Settings\Services\SchoolSettingsService;
 use App\Http\Controllers\Controller;
@@ -16,11 +17,9 @@ use App\Models\AcademicSession;
 use App\Models\AdmissionApplication;
 use App\Models\SchoolClass;
 use App\Support\ApiResponse;
-use App\Support\PdfService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
 
 class AdmissionController extends Controller
 {
@@ -29,7 +28,7 @@ class AdmissionController extends Controller
     public function __construct(
         private readonly AdmissionService $admissionService,
         private readonly SchoolSettingsService $settings,
-        private readonly PdfService $pdfService,
+        private readonly AdmissionFormPdfService $admissionFormPdfService,
     ) {}
 
     public function publicFormConfig(): JsonResponse
@@ -161,28 +160,7 @@ class AdmissionController extends Controller
     {
         $this->authorize('view', $admissionApplication);
 
-        $admissionApplication->load(['academicSession', 'requestedClass']);
-
-        $logoFile = public_path('images/school-logo.jpg');
-        $logoDataUri = is_file($logoFile)
-            ? 'data:image/jpeg;base64,'.base64_encode((string) file_get_contents($logoFile))
-            : null;
-
-        $photoDataUri = null;
-        if ($admissionApplication->photo_path && Storage::disk('local')->exists($admissionApplication->photo_path)) {
-            $mime = Storage::disk('local')->mimeType($admissionApplication->photo_path) ?: 'image/jpeg';
-            $photoDataUri = "data:{$mime};base64,".base64_encode((string) Storage::disk('local')->get($admissionApplication->photo_path));
-        }
-
-        $binary = $this->pdfService->renderView('pdf.admission-form', [
-            'application' => $admissionApplication,
-            'logoDataUri' => $logoDataUri,
-            'photoDataUri' => $photoDataUri,
-            'schoolNameBn' => (string) $this->settings->get('school.name_bn', 'বর্ণমালা মডেল স্কুল'),
-            'schoolNameEn' => (string) $this->settings->get('school.name_en', 'Barnomala Model School'),
-            'schoolAddress' => (string) $this->settings->get('school.address_bn', 'পান্ডুল, উলিপুর, কুড়িগ্রাম'),
-            'schoolPhone' => (string) $this->settings->get('school.phone', '01717-728779'),
-        ]);
+        $binary = $this->admissionFormPdfService->renderForApplication($admissionApplication);
 
         return response($binary, 200, [
             'Content-Type' => 'application/pdf',

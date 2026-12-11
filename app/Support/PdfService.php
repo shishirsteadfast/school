@@ -50,9 +50,20 @@ class PdfService
                 ],
             ],
             'default_font' => $options['default_font'] ?? 'notosansbengali',
-            'autoScriptToLang' => true,
-            'autoLangToFont' => true,
+            'autoScriptToLang' => $options['autoScriptToLang'] ?? true,
+            'autoLangToFont' => $options['autoLangToFont'] ?? true,
         ]);
+
+        if (! empty($options['watermark_image']) && is_file((string) $options['watermark_image'])) {
+            $mpdf->SetWatermarkImage(
+                (string) $options['watermark_image'],
+                (float) ($options['watermark_alpha'] ?? 0.08),
+                $options['watermark_size'] ?? [92, 92],
+                $options['watermark_position'] ?? 'P',
+            );
+            $mpdf->showWatermarkImage = true;
+            $mpdf->watermarkImgBehind = true;
+        }
 
         $mpdf->WriteHTML($html);
 

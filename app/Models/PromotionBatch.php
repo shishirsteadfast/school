@@ -42,6 +42,16 @@ class PromotionBatch extends Model
         return $this->hasMany(PromotionRecord::class);
     }
 
+    public function sourceSession(): BelongsTo
+    {
+        return $this->belongsTo(AcademicSession::class, 'source_session_id');
+    }
+
+    public function destinationSession(): BelongsTo
+    {
+        return $this->belongsTo(AcademicSession::class, 'destination_session_id');
+    }
+
     public function sourceClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class, 'source_class_id');

@@ -32,36 +32,52 @@ class StudentAndAdmissionSeeder extends Seeder
         $class6 = SchoolClass::query()->where('code', 'C6')->firstOrFail();
         $class6SecA = Section::query()->where('school_class_id', $class6->id)->where('code', 'A')->first();
 
-        $studentService->createStudent([
-            'academic_session_id' => $session->id,
-            'school_class_id' => $class1->id,
-            'section_id' => $class1SecA?->id,
-            'name' => 'Tanjim Ahmed',
-            'name_bn' => 'তানজিম আহমেদ',
-            'date_of_birth' => '2019-04-12',
-            'gender' => 'male',
-            'address' => 'Pandul, Ulipur, Kurigram',
-            'guardian_name' => 'Md. Jahangir Alam',
-            'guardian_name_bn' => 'মোঃ জাহাঙ্গীর আলম',
-            'guardian_phone' => '01722000001',
-            'guardian_relationship' => 'father',
-        ], $admin);
+        $students = [
+            [
+                'academic_session_id' => $session->id,
+                'school_class_id' => $class1->id,
+                'section_id' => $class1SecA?->id,
+                'name' => 'Tanjim Ahmed',
+                'name_bn' => 'তানজিম আহমেদ',
+                'email' => 'student@example.com',
+                'date_of_birth' => '2019-04-12',
+                'gender' => 'male',
+                'address' => 'Pandul, Ulipur, Kurigram',
+                'guardian_name' => 'Md. Jahangir Alam',
+                'guardian_name_bn' => 'মোঃ জাহাঙ্গীর আলম',
+                'guardian_phone' => '01722000001',
+                'guardian_relationship' => 'father',
+            ],
+            [
+                'academic_session_id' => $session->id,
+                'school_class_id' => $class6->id,
+                'section_id' => $class6SecA?->id,
+                'name' => 'Nusrat Jahan',
+                'name_bn' => 'নুসরাত জাহান',
+                'email' => 'student1@example.com',
+                'date_of_birth' => '2014-08-22',
+                'gender' => 'female',
+                'phone' => '01722000002',
+                'address' => 'Pandul-Khochabari Road, Ulipur, Kurigram',
+                'guardian_name' => 'Selina Begum',
+                'guardian_name_bn' => 'সেলিনা বেগম',
+                'guardian_phone' => '01722000003',
+                'guardian_relationship' => 'mother',
+            ],
+        ];
 
-        $studentService->createStudent([
-            'academic_session_id' => $session->id,
-            'school_class_id' => $class6->id,
-            'section_id' => $class6SecA?->id,
-            'name' => 'Nusrat Jahan',
-            'name_bn' => 'নুসরাত জাহান',
-            'date_of_birth' => '2014-08-22',
-            'gender' => 'female',
-            'phone' => '01722000002',
-            'address' => 'Pandul-Khochabari Road, Ulipur, Kurigram',
-            'guardian_name' => 'Selina Begum',
-            'guardian_name_bn' => 'সেলিনা বেগম',
-            'guardian_phone' => '01722000003',
-            'guardian_relationship' => 'mother',
-        ], $admin);
+        foreach ($students as $idx => $studentData) {
+            $email = $studentData['email'] ?? ($idx === 0 ? 'student@example.com' : "student{$idx}@example.com");
+
+            $studentService->createStudent([
+                ...$studentData,
+                'email' => $email,
+                'password' => 'password',
+                'must_change_password' => false,
+                'guardian_password' => 'password',
+                'guardian_must_change_password' => false,
+            ], $admin);
+        }
 
         if (! AdmissionApplication::query()->exists()) {
             $admissionService->submitApplication([

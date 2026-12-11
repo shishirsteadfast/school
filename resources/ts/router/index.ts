@@ -17,6 +17,8 @@ import ReportsHubPage from '@/pages/admin/ReportsHubPage.vue';
 import RolesPage from '@/pages/admin/RolesPage.vue';
 import RoutinesAndCalendarPage from '@/pages/admin/RoutinesAndCalendarPage.vue';
 import SettingsPage from '@/pages/admin/SettingsPage.vue';
+import StudentDetailsPage from '@/pages/admin/StudentDetailsPage.vue';
+import StudentFormPage from '@/pages/admin/StudentFormPage.vue';
 import StudentsPage from '@/pages/admin/StudentsPage.vue';
 import SubjectsAndTeachersPage from '@/pages/admin/SubjectsAndTeachersPage.vue';
 import UsersPage from '@/pages/admin/UsersPage.vue';
@@ -68,6 +70,9 @@ const routes: RouteRecordRaw[] = [
     { path: '/portal/change-password', name: 'change-password', component: ChangePasswordPage, meta: { requiresAuth: true } },
     { path: '/admin/admissions', name: 'admin.admissions', component: AdmissionsPage, meta: { requiresAuth: true, permission: 'admissions.view' } },
     { path: '/admin/students', name: 'admin.students', component: StudentsPage, meta: { requiresAuth: true, permission: 'students.view' } },
+    { path: '/admin/students/create', name: 'admin.students.create', component: StudentFormPage, meta: { requiresAuth: true, permission: 'students.create' } },
+    { path: '/admin/students/:id', name: 'admin.students.show', component: StudentDetailsPage, meta: { requiresAuth: true, permission: 'students.view' } },
+    { path: '/admin/students/:id/edit', name: 'admin.students.edit', component: StudentFormPage, meta: { requiresAuth: true, permission: 'students.update' } },
     { path: '/admin/fees-config', name: 'admin.fees-config', component: FeesConfigPage, meta: { requiresAuth: true, permission: 'fees.view' } },
     { path: '/admin/invoices-payments', name: 'admin.invoices-payments', component: InvoicesAndPaymentsPage, meta: { requiresAuth: true, permission: 'invoices.view' } },
     { path: '/admin/finance-reports', name: 'admin.finance-reports', component: FinancialReportsPage, meta: { requiresAuth: true, permission: 'reports.view' } },

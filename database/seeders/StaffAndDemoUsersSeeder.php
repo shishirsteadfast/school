@@ -16,14 +16,14 @@ class StaffAndDemoUsersSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = Hash::make('Password@123');
+        $password = Hash::make('password');
 
         $superAdmin = User::query()->firstOrCreate(
             ['phone' => '01717728779'],
             [
                 'name' => 'Super Administrator',
                 'name_bn' => 'সুপার অ্যাডমিন',
-                'email' => 'barnomalamodelschool@gmail.com',
+                'email' => 'admin@example.com',
                 'login_id' => 'SUPERADMIN',
                 'password' => $password,
                 'is_active' => true,
@@ -36,7 +36,7 @@ class StaffAndDemoUsersSeeder extends Seeder
             [
                 'name' => 'Director & Principal',
                 'name_bn' => 'পরিচালক ও প্রধান শিক্ষক',
-                'email' => 'principal@barnomalamodelschool.edu.bd',
+                'email' => 'principal@example.com',
                 'login_id' => 'ADMIN01',
                 'password' => $password,
                 'is_active' => true,
@@ -75,7 +75,7 @@ class StaffAndDemoUsersSeeder extends Seeder
                 'phone' => '01711000001',
                 'name' => 'Nasrin Akter',
                 'name_bn' => 'নাসরিন আক্তার',
-                'email' => 'nasrin@barnomalamodelschool.edu.bd',
+                'email' => 'teacher@example.com',
                 'login_id' => 'TCH01',
                 'code' => 'EMP-001',
                 'designation' => 'Senior Assistant Teacher (Bangla)',
@@ -89,7 +89,7 @@ class StaffAndDemoUsersSeeder extends Seeder
                 'phone' => '01711000002',
                 'name' => 'Mahmudul Hasan',
                 'name_bn' => 'মাহমুদুল হাসান',
-                'email' => null,
+                'email' => 'teacher1@example.com',
                 'login_id' => 'TCH02',
                 'code' => 'EMP-002',
                 'designation' => 'Assistant Teacher (Mathematics)',
@@ -104,12 +104,14 @@ class StaffAndDemoUsersSeeder extends Seeder
         $currentSession = AcademicSession::query()->where('is_current', true)->first();
 
         foreach ($teachers as $idx => $item) {
+            $email = $item['email'] ?? ($idx === 0 ? 'teacher@example.com' : "teacher{$idx}@example.com");
+
             $teacher = User::query()->firstOrCreate(
                 ['phone' => $item['phone']],
                 [
                     'name' => $item['name'],
                     'name_bn' => $item['name_bn'],
-                    'email' => $item['email'],
+                    'email' => $email,
                     'login_id' => $item['login_id'],
                     'password' => $password,
                     'is_active' => true,

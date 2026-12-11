@@ -81,6 +81,14 @@ class IdentifierGeneratorService
         return sprintf('APP-%s-%04d', $year, $seq);
     }
 
+    public function generateFormNumber(AcademicSession $session): string
+    {
+        $year = $this->extractYear($session);
+        $seq = $this->nextSequence("form_number:{$session->id}");
+
+        return sprintf('FRM-%s-%04d', $year, $seq);
+    }
+
     public function generateInvoiceNumber(AcademicSession $session): string
     {
         $prefix = (string) $this->settings->get('finance.invoice_prefix', 'INV');

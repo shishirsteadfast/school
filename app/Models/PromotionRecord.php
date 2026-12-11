@@ -29,6 +29,11 @@ class PromotionRecord extends Model
         ];
     }
 
+    public function batch(): BelongsTo
+    {
+        return $this->belongsTo(PromotionBatch::class, 'promotion_batch_id');
+    }
+
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);

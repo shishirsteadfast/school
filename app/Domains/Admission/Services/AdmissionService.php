@@ -251,20 +251,49 @@ class AdmissionService
                 ];
 
                 $extra = is_array($locked->extra_data) ? $locked->extra_data : [];
+                $tcCombined = $extra['tc_number_date'] ?? null;
+                if (! $tcCombined && (! empty($extra['tc_number']) || ! empty($extra['tc_date']))) {
+                    $tcCombined = trim(implode(' / ', array_filter([$extra['tc_number'] ?? null, $extra['tc_date'] ?? null])));
+                }
+
                 $student = Student::create([
                     'user_id' => $studentUser->id,
                     'student_id_code' => $studentIdCode,
                     'admission_roll' => $admissionRoll,
+                    'form_number' => $locked->application_no,
                     'name' => $locked->student_name,
                     'name_bn' => $locked->student_name_bn,
-                    'father_name' => $extra['father_name_bn'] ?? ($extra['father_name'] ?? null),
-                    'mother_name' => $extra['mother_name_bn'] ?? ($extra['mother_name'] ?? null),
+                    'father_name' => $extra['father_name'] ?? ($extra['father_name_bn'] ?? null),
+                    'father_name_bn' => $extra['father_name_bn'] ?? null,
+                    'father_occupation' => $extra['father_occupation'] ?? null,
+                    'father_nid' => $extra['father_nid'] ?? null,
+                    'father_phone' => $extra['father_phone'] ?? null,
+                    'father_alt_phone' => $extra['father_alt_phone'] ?? null,
+                    'father_village' => $extra['father_village'] ?? null,
+                    'father_post_office' => $extra['father_post_office'] ?? null,
+                    'father_upazila' => $extra['father_upazila'] ?? null,
+                    'father_district' => $extra['father_district'] ?? null,
+                    'mother_name' => $extra['mother_name'] ?? ($extra['mother_name_bn'] ?? null),
+                    'mother_name_bn' => $extra['mother_name_bn'] ?? null,
+                    'mother_occupation' => $extra['mother_occupation'] ?? null,
+                    'mother_nid' => $extra['mother_nid'] ?? null,
+                    'mother_phone' => $extra['mother_phone'] ?? null,
+                    'mother_alt_phone' => $extra['mother_alt_phone'] ?? null,
+                    'mother_village' => $extra['mother_village'] ?? null,
+                    'mother_post_office' => $extra['mother_post_office'] ?? null,
+                    'mother_upazila' => $extra['mother_upazila'] ?? null,
+                    'mother_district' => $extra['mother_district'] ?? null,
                     'photo_path' => $locked->photo_path,
                     'date_of_birth' => $locked->date_of_birth,
                     'birth_registration_no' => $extra['birth_registration_no'] ?? null,
                     'gender' => $locked->gender,
                     'phone' => $locked->student_phone,
                     'address' => $locked->address,
+                    'previous_school' => $locked->previous_school,
+                    'previous_result' => $extra['previous_result'] ?? null,
+                    'tc_number_date' => $tcCombined,
+                    'student_signature' => $extra['student_signature'] ?? null,
+                    'guardian_signature' => $extra['guardian_signature'] ?? null,
                     'admission_date' => now()->toDateString(),
                     'status' => 'active',
                 ]);

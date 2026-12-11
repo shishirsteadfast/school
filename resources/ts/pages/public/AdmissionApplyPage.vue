@@ -266,19 +266,19 @@ async function submit(): Promise<void> {
                 </div>
 
                 <!-- Exact Visual Replica of Barnomala Model School Paper Admission Form -->
-                <div class="relative overflow-hidden rounded-lg border-2 border-slate-700 bg-white shadow-md">
+                <div class="relative overflow-hidden border-2 border-slate-900 bg-[#ddf3fc] shadow-md">
                     <!-- Top Header Banner matching scanned paper layout -->
-                    <div class="border-b-2 border-slate-700 bg-gradient-to-r from-primary-50 via-pink-50/40 to-primary-50 px-5 py-4">
+                    <div class="border-b-2 border-slate-900 bg-gradient-to-r from-[#d4effa] via-[#f9e1f0] to-[#e2ebfc] px-5 py-4">
                         <div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
-                            <img :src="logoUrl" alt="School Emblem" class="h-20 w-20 shrink-0 rounded-full border-2 border-primary-600 bg-white object-cover" />
+                            <img :src="logoUrl" alt="School Emblem" class="h-20 w-20 shrink-0 rounded-full border-2 border-secondary-600 bg-white object-cover" />
                             <div class="flex-1 text-center">
-                                <h1 class="text-3xl font-extrabold tracking-tight text-secondary-700 sm:text-4xl">
+                                <h1 class="text-3xl font-extrabold tracking-tight text-[#00b820] sm:text-4xl" style="text-shadow: 1px 1px 0 #0f5727">
                                     {{ settings['school.name_bn'] || 'বর্ণমালা মডেল স্কুল' }}
                                 </h1>
-                                <p class="text-xl font-bold tracking-wide text-primary-900">
+                                <p class="text-xl font-bold tracking-wide text-slate-900 sm:text-2xl">
                                     {{ settings['school.name_en'] || 'Barnomala Model School' }}
                                 </p>
-                                <p class="mt-0.5 text-sm font-medium text-slate-800">
+                                <p class="mt-0.5 text-sm font-medium text-slate-900">
                                     {{ settings['school.short_address_bn'] || 'পান্ডুল, উলিপুর, কুড়িগ্রাম' }}, মোবাইল : {{ settings['school.phone'] || '০১৭১৭-৭২৮৭৭৯' }}
                                 </p>
                             </div>
@@ -291,7 +291,7 @@ async function submit(): Promise<void> {
                         :src="logoUrl"
                         alt=""
                         aria-hidden="true"
-                        class="pointer-events-none absolute top-1/2 left-1/2 w-80 -translate-x-1/2 -translate-y-1/2 opacity-[0.07]"
+                        class="pointer-events-none absolute top-1/2 left-1/2 w-80 -translate-x-1/2 -translate-y-1/2 opacity-[0.08]"
                     />
 
                     <form class="relative z-10 space-y-5 p-5 sm:p-8" @submit.prevent="submit">
@@ -299,7 +299,7 @@ async function submit(): Promise<void> {
                         <div class="flex flex-wrap items-start justify-between gap-4">
                             <div class="text-sm font-semibold text-slate-900">
                                 ফরম নং :
-                                <span class="ml-1 inline-block min-w-28 border-b border-dotted border-slate-600 font-mono text-primary-800">
+                                <span class="ml-1 inline-block min-w-28 border-b border-dotted border-slate-700 font-mono text-primary-900">
                                     {{ submittedApplicationNo || 'স্বয়ংক্রিয়' }}
                                 </span>
                                 <p v-if="config?.current_session" class="mt-1 text-xs font-normal text-slate-600">
@@ -307,13 +307,13 @@ async function submit(): Promise<void> {
                                 </p>
                             </div>
 
-                            <div class="mx-auto rounded-full border-2 border-slate-800 bg-white px-7 py-1 text-lg font-extrabold text-slate-900 shadow-2xs">
+                            <div class="mx-auto rounded-full border-2 border-slate-900 bg-[#eef9fe] px-7 py-1 text-lg font-extrabold text-slate-900 shadow-2xs">
                                 ভর্তি ফরম
                             </div>
 
                             <label
                                 v-if="fieldEnabled('photo')"
-                                class="flex h-32 w-28 cursor-pointer flex-col items-center justify-center overflow-hidden border border-slate-700 bg-white/80 text-center text-xs font-semibold text-slate-700 hover:bg-primary-50"
+                                class="flex h-32 w-28 cursor-pointer flex-col items-center justify-center overflow-hidden border border-slate-900 bg-[#eef9fe] text-center text-xs font-semibold text-slate-800 hover:bg-white/70"
                             >
                                 <img v-if="photoPreviewUrl" :src="photoPreviewUrl" alt="Applicant Photo" class="h-full w-full object-cover" />
                                 <template v-else>
@@ -410,26 +410,29 @@ async function submit(): Promise<void> {
                                     <input v-model="form.father_phone" type="text" placeholder="017XXXXXXXX" class="flex-1 border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <label class="w-32">বিকল্প মোবাইল :</label>
+                                    <label class="w-40 shrink-0">বিকল্প মোবাইল নাম্বার :</label>
                                     <input v-model="form.father_alt_phone" type="text" class="flex-1 border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
                                 </div>
                             </div>
-                            <div class="grid gap-2 pl-5 sm:grid-cols-4">
-                                <div class="flex items-center gap-1.5">
-                                    <label class="font-medium">পূর্ণ ঠিকানা : গ্রাম:</label>
-                                    <input v-model="form.father_village" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>ডাকঘর:</label>
-                                    <input v-model="form.father_post_office" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>উপজেলা:</label>
-                                    <input v-model="form.father_upazila" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>জেলা:</label>
-                                    <input v-model="form.father_district" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                            <div class="flex flex-col gap-2 pl-5 sm:flex-row sm:items-start">
+                                <label class="w-52 shrink-0 pt-0.5 font-medium">পূর্ণ ঠিকানা :</label>
+                                <div class="grid flex-1 gap-2 sm:grid-cols-2">
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">গ্রাম :</label>
+                                        <input v-model="form.father_village" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">ডাকঘর :</label>
+                                        <input v-model="form.father_post_office" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">উপজেলা :</label>
+                                        <input v-model="form.father_upazila" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">জেলা :</label>
+                                        <input v-model="form.father_district" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -458,26 +461,29 @@ async function submit(): Promise<void> {
                                     <input v-model="form.mother_phone" type="text" class="flex-1 border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <label class="w-32">বিকল্প মোবাইল :</label>
+                                    <label class="w-40 shrink-0">বিকল্প মোবাইল নাম্বার :</label>
                                     <input v-model="form.mother_alt_phone" type="text" class="flex-1 border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
                                 </div>
                             </div>
-                            <div class="grid gap-2 pl-5 sm:grid-cols-4">
-                                <div class="flex items-center gap-1.5">
-                                    <label class="font-medium">পূর্ণ ঠিকানা : গ্রাম:</label>
-                                    <input v-model="form.mother_village" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>ডাকঘর:</label>
-                                    <input v-model="form.mother_post_office" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>উপজেলা:</label>
-                                    <input v-model="form.mother_upazila" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
-                                </div>
-                                <div class="flex items-center gap-1.5">
-                                    <label>জেলা:</label>
-                                    <input v-model="form.mother_district" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                            <div class="flex flex-col gap-2 pl-5 sm:flex-row sm:items-start">
+                                <label class="w-52 shrink-0 pt-0.5 font-medium">পূর্ণ ঠিকানা :</label>
+                                <div class="grid flex-1 gap-2 sm:grid-cols-2">
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">গ্রাম :</label>
+                                        <input v-model="form.mother_village" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">ডাকঘর :</label>
+                                        <input v-model="form.mother_post_office" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">উপজেলা :</label>
+                                        <input v-model="form.mother_upazila" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <label class="w-16 shrink-0">জেলা :</label>
+                                        <input v-model="form.mother_district" type="text" class="w-full border-b border-dotted border-slate-600 bg-transparent px-1 py-0.5 focus:border-primary-600 focus:outline-none" />
+                                    </div>
                                 </div>
                             </div>
                         </div>

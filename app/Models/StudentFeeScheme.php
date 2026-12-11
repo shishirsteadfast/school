@@ -45,4 +45,9 @@ class StudentFeeScheme extends Model
     {
         return $this->belongsTo(FeeScheme::class);
     }
+
+    public function academicSession(): BelongsTo
+    {
+        return $this->belongsTo(AcademicSession::class);
+    }
 }

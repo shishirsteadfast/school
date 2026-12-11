@@ -45,7 +45,7 @@
 
 ## 2. Staff Quick Guide (English)
 
-- **Login:** Sign in using your **mandatory Phone Number** (or optional Email / Student ID) at `/login`. First-time auto-created Student and Parent accounts must change their temporary password on first login. Seeded Super Admin: `barnomalamodelschool@gmail.com` / `01717728779` (`SUPERADMIN`), password `Password@123`.
+- **Login:** Sign in using your **mandatory Phone Number** (or optional Email / Student ID) at `/login`. First-time auto-created Student and Parent accounts must change their temporary password on first login. Seeded Super Admin: `admin@example.com` / `01717728779` (`SUPERADMIN`), password `password`.
 - **Admissions (`/admin/admissions`):** Review public applications submitted from `/admission/apply` (including replica paper form fields & printable official Bangla PDF via `/api/v1/admissions/{id}/pdf`). Approving creates a permanent **Student ID**, **Admission Roll**, active class enrollment, and linked **Student** + **Guardian** login accounts (temporary password shown once to admin).
 - **Dynamic Landing, Social Links & Navigation (`/admin/settings`):** Configure all landing page copy, the school's key features list, section visibility toggles, branding emblem, and social media URLs (`Facebook`, `YouTube`, `WhatsApp`, `Instagram`, `X/Website`). Admin navigation is organized into permission-filtered collapsible menus and submenus.
 - **Fees & Cash Collection (`/admin/fees-config`, `/admin/invoices-payments`):** Define Fee Types, Fee Structures, and Scholarship/Sibling/Scholarship rules; generate student invoices; collect **cash/manual payments** with itemized allocation, sequential cash receipt PDFs, and audited cancellation/reversal.
